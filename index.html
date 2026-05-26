@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="InvoiceForge — Invoice management system with client tracking, line items, and status workflow.">
+    <title>InvoiceForge — Invoices</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <div class="header-left">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <h1>InvoiceForge</h1>
+            </div>
+            <button class="btn btn-primary" id="btn-new">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                New Invoice
+            </button>
+        </header>
+
+        <section class="stats-grid">
+            <div class="stat-card"><div class="stat-label">Total Invoices</div><div class="stat-value" id="stat-total">0</div></div>
+            <div class="stat-card"><div class="stat-label">Paid</div><div class="stat-value" id="stat-paid" style="color: var(--green)">0</div></div>
+            <div class="stat-card"><div class="stat-label">Outstanding</div><div class="stat-value" id="stat-outstanding" style="color: var(--yellow)">$0</div></div>
+            <div class="stat-card"><div class="stat-label">Revenue</div><div class="stat-value" id="stat-revenue" style="color: var(--accent)">$0</div></div>
+        </section>
+
+        <div class="toolbar">
+            <input type="text" id="search-input" placeholder="Search invoices..." autocomplete="off">
+            <select id="filter-status">
+                <option value="all">All Status</option>
+                <option value="draft">Draft</option>
+                <option value="sent">Sent</option>
+                <option value="paid">Paid</option>
+                <option value="overdue">Overdue</option>
+            </select>
+        </div>
+
+        <section class="table-card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Invoice</th>
+                        <th>Client</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Due Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="invoice-body"></tbody>
+            </table>
+        </section>
+    </div>
+
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modal-title">New Invoice</h2>
+                <button class="modal-close" id="modal-close">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+            </div>
+            <form id="invoice-form" autocomplete="off">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="client-name">Client Name</label>
+                        <input class="form-input" type="text" id="client-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="client-email">Client Email</label>
+                        <input class="form-input" type="email" id="client-email">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="due-date">Due Date</label>
+                        <input class="form-input" type="date" id="due-date">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="tax-rate">Tax Rate (%)</label>
+                        <input class="form-input" type="number" id="tax-rate" value="6" min="0" max="100" step="0.5">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Line Items</label>
+                    <div id="line-items"></div>
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-add-item" style="margin-top:6px">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        Add Item
+                    </button>
+                </div>
+
+                <div class="invoice-totals">
+                    <div class="total-row"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+                    <div class="total-row"><span>Tax</span><span id="tax-amount">$0.00</span></div>
+                    <div class="total-row grand"><span>Total</span><span id="total-amount">$0.00</span></div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="notes">Notes</label>
+                    <textarea class="form-textarea" id="notes" placeholder="Payment terms, additional info..."></textarea>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Invoice</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+    <script src="assets/js/app.js"></script>
+</body>
+</html>
